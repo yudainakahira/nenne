@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFF8F1">
-<title>&#x306d;&#x3093;&#x306d;&#x306e;&#x670d;&#x30ca;&#x30d3;</title>
+<title>&#x3042;&#x304b;&#x3061;&#x3083;&#x3093;&#x306e;&#x670d;&#x30ca;&#x30d3;</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
@@ -199,6 +199,15 @@ a{color:var(--accent)}
 .sw svg{width:100%;height:100%;display:block}
 .seg:has(.sw){display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .seg:has(.sw) span{border-radius:1.125rem;padding:.5rem .25rem;font-size:.8125rem;line-height:1.3}
+
+/* \8d77 \304d \3066 \308b \3068 \304d \ff1a \660e \308b \3044 \663c \306e \914d \8272 \ff08 \30c0 \30fc \30af \30e2 \30fc \30c9 \3067 \3082 \ff09  */
+body.day{
+  --bg:#FFFAE8; --card:#FFFFFF; --card2:#FFF2CF; --line:#F3E3BF; --text:#4A3B35; --sub:#8C7B70;
+  --accent:#E07A3F; --accent-soft:#FFE7D2; --on-accent:#FFFFFF; --warn:#D9473A; --shadow:0 6px 18px rgba(224,122,63,.14);
+  --scene:#FFF0C4; --star:#F7B733; --ok:#3F9A62; --cold:#3F82D0;
+  color-scheme:light;
+}
+body{transition:background-color .3s}
 </style>
 </head>
 <body>
@@ -226,7 +235,7 @@ a{color:var(--accent)}
       <circle cx="15" cy="14" r="1.6" fill="#F7C873"/><circle cx="40" cy="16" r="1.2" fill="#F7C873"/>
     </svg>
     <div>
-      <h1>&#x306d;&#x3093;&#x306d;&#x306e;&#x670d;&#x30ca;&#x30d3;</h1>
+      <h1>&#x3042;&#x304b;&#x3061;&#x3083;&#x3093;&#x306e;&#x670d;&#x30ca;&#x30d3;</h1>
       <p class="lead">&#x8d64;&#x3061;&#x3083;&#x3093;&#x306b;&#x4f55;&#x3092;&#x7740;&#x305b;&#x308c;&#x3070;&#x3044;&#x3044;&#x304b;&#x3001;&#x76ee;&#x5b89;&#x3092;&#x51fa;&#x3057;&#x307e;&#x3059;</p>
     </div>
   </header>
@@ -817,6 +826,8 @@ function setTab(t){
   $("tabAwake").setAttribute("aria-selected", t==="awake");
   $("sleepPanel").hidden = t!=="sleep";
   $("awakePanel").hidden = t!=="awake";
+  document.body.classList.toggle("day", t==="awake");
+  var tc=document.querySelector('meta[name="theme-color"]'); if(tc) tc.setAttribute("content", t==="awake" ? "#FFFAE8" : getComputedStyle(document.body).getPropertyValue("--bg").trim()||"#FFF8F1");
   if(t==="sleep") renderSleep(); else renderAwake();
   save();
 }
